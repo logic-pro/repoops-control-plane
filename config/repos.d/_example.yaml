@@ -1,0 +1,30 @@
+# Example repo config — copy and rename to org_repoName.yaml
+repo:
+  id: "org/repoA"
+  remote_url: "git@github.com:org/repoA.git"
+  default_branch: "develop"
+
+worktree_set: "microservices"
+
+tooling:
+  kind: "dotnet"               # dotnet | node | go | python | mixed
+  commands:
+    test: "dotnet test"
+    lint: "dotnet format --verify-no-changes"
+    build: "dotnet build"
+
+branches:
+  protected: ["main", "production"]
+  allowed_prefixes: ["feature/", "fix/", "chore/", "hotfix/"]
+
+policies:
+  forbid_paths:
+    - ".env"
+    - "secrets/"
+  forbid_cmd_regex:
+    - "rm\\s+-rf\\s+/"
+    - "chmod\\s+777"
+  max_diff_lines: 1500
+  require_tests_for_paths:
+    - "src/"
+    - "api/"

@@ -1,0 +1,15 @@
+clusters:
+  - id: "agents-vm"
+    kind: "local"              # local | remote | swarm (future)
+    base_url: "http://localhost:8081"
+    auth:
+      method: "token"          # token | mtls | tailscale
+      token_env: "CLUSTER_TOKEN"
+    capabilities:
+      - "sessions"
+      - "worktrees"
+      - "tests"
+      - "snippets"
+    limits:
+      max_sessions: 20
+      max_mirrors: 100

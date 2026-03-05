@@ -1,0 +1,14 @@
+name: "default"
+
+pinned_worktrees:
+  - name: "main"
+    branch: "main"
+
+ephemeral:
+  parent_branch: "main"
+  naming: "feature/{issue}-{role}-{session}"
+  cleanup_after_hours: 48
+
+limits:
+  max_sessions_per_repo: 8
+  max_parallel_builds_per_repo: 2

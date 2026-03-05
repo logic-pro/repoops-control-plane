@@ -1,0 +1,33 @@
+# Storage (local runtime data)
+storage/mirrors/
+storage/worktrees/
+storage/cache/
+storage/ledger/*.db
+storage/ledger/*.db-journal
+storage/artifacts/
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+*.crt
+credentials*
+
+# Build outputs
+/desktop/src-tauri/target/
+/desktop/dist/
+/desktop/node_modules/
+/services/*/bin/
+/services/*/__debug_bin*
+node_modules/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db

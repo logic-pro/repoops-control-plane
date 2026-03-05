@@ -1,0 +1,16 @@
+name: "microservices"
+
+pinned_worktrees:
+  - name: "develop"
+    branch: "develop"
+  - name: "staging"
+    branch: "staging"
+
+ephemeral:
+  parent_branch: "develop"
+  naming: "feature/{issue}-{role}-{session}"
+  cleanup_after_hours: 48
+
+limits:
+  max_sessions_per_repo: 8
+  max_parallel_builds_per_repo: 2

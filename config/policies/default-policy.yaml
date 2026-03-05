@@ -1,0 +1,69 @@
+profiles:
+  planner_safe:
+    description: "Read-only analysis, no repo writes"
+    allow:
+      - read_repo
+      - run_tests
+      - search_code
+    deny:
+      - write_files
+      - git_push
+      - git_commit
+      - shell_exec
+    forbidden_paths: ["*"]
+    forbidden_cmd_regex: [".*"]
+
+  executor_safe:
+    description: "Write in worktree, no secrets, limited commands"
+    allow:
+      - read_repo
+      - write_files
+      - git_commit
+      - git_push
+      - run_tests
+      - run_build
+      - run_lint
+    deny:
+      - access_secrets
+      - modify_infra
+      - network_egress
+    forbidden_paths:
+      - ".env"
+      - ".env.*"
+      - "secrets/"
+      - "*.pem"
+      - "*.key"
+      - "**/credentials*"
+    forbidden_cmd_regex:
+      - "rm\\s+-rf\\s+/"
+      - "chmod\\s+777"
+      - "curl\\s+.*\\|\\s*sh"
+      - "wget\\s+.*\\|\\s*sh"
+      - "dd\\s+if="
+      - "mkfs"
+      - "sudo"
+    max_diff_lines: 1500
+    max_file_size_kb: 500
+    time_limit_minutes: 30
+    token_budget: 100000
+
+  qa_safe:
+    description: "Tests only, read access"
+    allow:
+      - read_repo
+      - run_tests
+      - run_lint
+      - search_code
+    deny:
+      - write_files
+      - git_push
+      - git_commit
+      - shell_exec
+    forbidden_paths: ["*"]
+    forbidden_cmd_regex:
+      - "rm\\s+"
+      - "chmod"
+      - "curl"
+      - "wget"
+    time_limit_minutes: 15
+    token_budget: 50000
